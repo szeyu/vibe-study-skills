@@ -8,19 +8,17 @@
 [[Note#^block-id]]
 ![[Note#Heading]]
 ![[assets/figure.svg|640]]
+![[assets/ink-sketch.png#invert]]
 ```
 
-Use one image width throughout a vault: check the `|width` used in neighbouring notes and match it.
+- **Image width:** use one width throughout a vault. Read it from neighbouring notes and match it.
+- **`#invert`** (Obsidian 1.16+) inverts an image in dark mode. Use it for black ink on a transparent background. SVGs made with this skill have a white background and don't need it.
+- **Tables:** escape the alias separator: `[[Note\|Label]]`.
 
-Use links for prerequisites, related reasoning, and follow-up material. Give the connection in a few words when it is not obvious. Do not invent a prerequisite or force a Related section simply to meet a link quota.
+Link to prerequisites, related reasoning, and follow-up material, with a few words on the connection when it is not obvious. Embed a section only when it is genuinely shared; keep one calculation readable in one note.
 
-## Resolution checks
+## Resolution
 
-- Resolve against the actual vault root and current note location. Check path-qualified targets and assets, not just basenames.
-- If multiple notes share a basename, use enough of the path to identify the intended file. A bare `[[README]]` is risky in a multi-subject vault.
-- Check that referenced headings and block IDs actually exist. Preserve stable anchors when editing headings.
-- In Markdown table cells, escape the alias separator: `[[Note\|Label]]`.
-- Check regular Markdown links and image embeds as well as wikilinks. Ignore illustrative syntax inside code examples when auditing actual dependencies.
-- If an authorised rename is necessary, update incoming links and embeds too; do not rename as a cosmetic cleanup.
-
-Use section embeds for genuinely shared material. Avoid making readers jump among many files to follow one calculation, or transcluding entire notes where a concise link would suffice.
+- If several notes share a name, include enough of the path to identify the file. A bare `[[README]]` is risky in a multi-subject vault.
+- Before editing a heading, search for links to it, then keep the heading or update those links.
+- When a rename is authorised, update incoming links and embeds in the same pass.

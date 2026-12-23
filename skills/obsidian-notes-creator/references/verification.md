@@ -1,40 +1,41 @@
 # Verification Workflow
 
-Use existing vault tooling first, then run the bundled checker:
+Prefer the vault's own tooling where it exists. Keep temporary files outside the notes.
+
+## 1. Run the checker
 
 ```bash
-python3 <skill-dir>/scripts/check_notes.py <folder>            # structure + links + Mermaid
-python3 <skill-dir>/scripts/check_notes.py <folder> --no-mermaid
+python3 <skill-dir>/scripts/check_notes.py <folder>
+python3 <skill-dir>/scripts/check_notes.py <folder> --no-mermaid   # quick pass while editing
 ```
 
-It uses only the Python standard library, and renders Mermaid through `mmdc` when that is installed. It reports what it could not check. Keep temporary reports and extracted render inputs outside the notes. Do not add further dependencies to audit a Markdown folder.
+It uses only the Python standard library, and renders Mermaid through `mmdc` when that is installed. Read its last lines: they say how many diagrams were really rendered. If `mmdc` cannot start a browser, set `MMDC_PUPPETEER_CONFIG` to a JSON file such as `{"executablePath": "/path/to/chrome"}`.
 
-## 1. Inventory and inspect
+| It checks | You still check |
+|---|---|
+| Links, headings, block IDs, and embeds exist | The link goes to the *right* place |
+| Frontmatter closes; list properties are lists | Values are true and match the vault |
+| Answers are unfolded; paragraphs are short | The writing is clear |
+| Mermaid names and rendering | Order, numbers, and readability |
+| | Mathematics, code output, SVGs, facts, external URLs |
 
-List all in-scope Markdown files and referenced assets. Read each note for a comprehensive review; keyword hits and file counts are insufficient. Track coverage and unresolved issues. Record existing problems separately from regressions introduced by the edit.
+If the note contains generated SVGs, also confirm they parse as XML.
 
-## 2. Structural checks
+## 2. Check in Obsidian itself
 
-Check frontmatter, closed code fences, display-math delimiters, wikilinks, regular Markdown links, heading/block references, and embeds. Respect fenced examples, aliases, escaped characters, relative paths, duplicate basenames, and same-note anchors. A regular-expression search can flag candidates but cannot prove Markdown or mathematics correct.
+The Obsidian CLI (1.12+) asks the real app, so it is the best final check on links and appearance. It needs Settings → General → Command line interface turned on, and it acts on the user's open app: the first command launches Obsidian and `open` changes what is on screen. Ask before using it.
 
-Inspect changed headings for incoming anchor links. Parse generated SVGs as XML. For example, with actual asset paths:
-
-```python
-from pathlib import Path
-from xml.etree import ElementTree
-
-for path in changed_svg_paths:
-    root = ElementTree.parse(Path(path)).getroot()
-    assert root.tag == "{http://www.w3.org/2000/svg}svg", path
+```bash
+obsidian vault="<vault name>" unresolved verbose               # unresolved links and their notes
+obsidian vault="<vault name>" open path="<folder>/<note>.md"
+obsidian vault="<vault name>" dev:screenshot path=<file>.png    # then look at the image
 ```
 
-This checks XML structure only, not appearance or semantic accuracy.
+`unresolved` covers the whole vault, so separate existing problems from ones you introduced. Without the CLI, report that the notes were not checked in Obsidian.
 
-## 3. Mathematics and program behaviour
+## 3. Mathematics and code
 
-Recompute changed numeric examples with a small runnable check. Prefer exact fractions or symbolic evaluation when appropriate; otherwise use justified tolerances. Check bounds, units, signs, boundary cases, and stated guarantees. Compare against an independent result rather than repeating the same unchecked expression.
-
-For an illustrative worked solution to $2x+3=11$:
+Recompute changed numeric examples with a small runnable check. Compare against an independent result; repeating the same expression proves nothing. For $2x+3=11$:
 
 ```python
 from fractions import Fraction
@@ -44,18 +45,14 @@ assert x == 4
 assert 2 * x + 3 == 11
 ```
 
-Adapt checks to the actual note: evaluate a claimed root in the original equation, integrate the specified membership function, or check that a plotted critical point lies on its curve. A residual is not an error bound without conditioning information.
+Fit the check to the note: put a claimed root back in the original equation, integrate the stated membership function, or test that a plotted point lies on its curve. Cover bounds, units, signs, and boundary cases. Use exact fractions where possible and justified tolerances otherwise.
 
-Run executable examples with the relevant runtime when available. Paste the real output into the note; if the output differs from the prose, fix the prose. Label every non-definitional number by its source (see [examples](writing/examples.md#say-where-every-number-comes-from)). Test meaningful input modes and failure cases. Report “reviewed, not executed” if a runtime is unavailable; do not imply that pseudocode inspection was execution.
+Run the note's code, including a failure case that matters. Report "reviewed, not executed" when a runtime is unavailable.
 
-## 4. Render checks
+## 4. Figures
 
-- **LaTeX:** use the target Obsidian renderer when available. An installed compatible math renderer can flag syntax errors, but distinguish that from target-app validation and mathematical proof. Do not silently suppress unsupported-command errors.
-- **Mermaid:** render changed blocks with an available renderer and inspect the outputs. Then replay each diagram against the text: a diagram can render and still show an impossible order or a number that disagrees with the worked answer. Keep an input-to-note mapping so failures can be fixed at their source. Report whether all blocks or only a sample were checked.
-- **SVG:** render and inspect each changed figure at its intended embed size. Confirm labels, contrast, clipping, arrows, axes, and plotted values. XML parsing alone is insufficient.
+- **Mermaid:** replay each changed diagram against the text. A diagram can render and still show an impossible order or a wrong number.
+- **SVG:** render each changed figure and look at it at its embed size.
+- **LaTeX:** a separate maths renderer catches syntax errors only. Obsidian 1.14+ uses MathJax 4.
 
-Use portable tool discovery and existing dependencies. Do not bake one machine's runtime paths into a reusable workflow. When a required tool is unavailable, use an available alternative and describe its limits; never invent a passing result.
-
-## 5. Finish
-
-Review the diff for accidental deletions, unsolicited reorganisation, hidden answers, duplicate explanations, and unsupported claims. Run the repository's whitespace/diff checks if available. Report reviewed/improved/unchanged/unresolved counts when useful, backed by the inventory, alongside checks actually performed.
+When a tool is unavailable, use an alternative and describe its limits in the report.

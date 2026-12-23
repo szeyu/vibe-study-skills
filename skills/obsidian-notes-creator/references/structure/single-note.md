@@ -1,6 +1,6 @@
 # Single Notes
 
-Keep one coherent learning objective in a note. Length alone does not justify a split; the number of new ideas does. If a note introduces more than about three new concepts that each need their own example, give each a clearly separated part or its own note. Improve the existing headings when revising rather than forcing this template onto every file.
+Keep one coherent learning objective in a note. Split by the number of new ideas, not by length: when a note introduces more than about three concepts that each need their own example (precision, recall, F1, *and* ROC curves), give each a clearly separated part or its own note. When revising, improve the existing headings; the template is for new notes.
 
 ## Adaptable outline
 
@@ -10,9 +10,15 @@ Keep one coherent learning objective in a note. Length alone does not justify a 
 
 **Work it by hand** comes before any code (and most notes need no code at all): one table that walks a real number from the note through the arithmetic, so the reader can do it on paper. Follow it with one `[!caution] Common mistake` callout. If the note already has a Common mistakes table, add only the worked table.
 
-Use the same shape for notes of the same kind, so readers know where to look.
+Use the same shape for notes of the same kind, so readers know where to look. Use only the sections that apply, and omit empty headings.
 
 ```markdown
+---
+tags:
+  - subject/topic
+date: YYYY-MM-DD
+---
+
 # Topic
 
 > [!info]- Before you read: terms used here
@@ -62,14 +68,14 @@ One or two sentences on what the numbers show, tagged by source.
 
 ## Check yourself
 
-> [!question] A question that tests reasoning, not recall.
-> **Answer:** The explanation, visible.
+> [!question] Q1 · A question that tests reasoning, not recall
+>
+> > [!success] Answer
+> > The explanation, visible.
 
 ## Going deeper
 
 Rare conditions, proofs, and subtleties moved out of the main path.
 ```
-
-Use only applicable sections. Add prerequisites, comparisons, a useful visual, or related links where they help. Omit empty headings and generic summaries. An analogy, diagram, summary table, and practice section are not mandatory in every note.
 
 A reference note can lead with definitions; a proof can lead with its claim and assumptions; a worked exercise can lead with its problem. Preserve that purpose while making the reasoning complete.

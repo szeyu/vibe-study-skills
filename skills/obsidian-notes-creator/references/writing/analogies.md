@@ -1,16 +1,14 @@
-# Analogies With Boundaries
+# Analogies and Bridges
 
-Use an analogy when a familiar mechanism makes an unfamiliar one easier to reason about. A direct example, derivation, or small trace may be clearer. Analogies are optional and are not proofs.
+Use a familiar mechanism when it makes an unfamiliar one easier to reason about. A direct example, derivation, or small trace may be clearer.
 
-## Three parts
+## Analogies: three parts
 
 1. Describe the familiar situation briefly.
 2. Map its relevant objects and operations to the technical concept.
 3. Name the point where the analogy stops being reliable, then return to the exact definition.
 
-For a FIFO queue, a line of customers maps arrival to enqueue and serving the front customer to dequeue. Unlike people, stored values do not decide to leave or change order. An ASCII trace can then show the exact operations.
-
-## Useful patterns
+For a FIFO queue, a line of customers maps arrival to enqueue and serving the front customer to dequeue. Unlike people, stored values do not decide to leave or change order.
 
 | Need | Pattern | Check |
 |---|---|---|
@@ -18,10 +16,18 @@ For a FIFO queue, a line of customers maps arrival to enqueue and serving the fr
 | Explain a mechanism | Same concrete case before and after applying it | Is the improvement conditional rather than guaranteed? |
 | Introduce abstraction | Everyday case, mapping, formal version | Did the analogy import an unstated assumption? |
 
-Avoid absolute claims such as “old representations are useless” or “slow updates guarantee comparability” when the actual effect is gradual or depends on conditions. Compression and learned representations can illustrate reconstruction, but they are not equivalent mechanisms.
+State effects at their real strength: "slow updates help keep comparisons consistent", where "guarantee comparability" would overclaim.
 
 ## Bridges from what the reader already knows
 
-Often the best "analogy" is not an everyday object but something the reader has already studied: a programming language they use, an earlier course, or familiar maths. Put the two side by side and name the difference explicitly, e.g. Python `list` vs NumPy array: one type per array, and `+` adds element by element. A useful format is: *habit you already have → what happens here → the right way here.* An unmarked difference makes a bridge misleading.
+Often the best comparison is something the reader has already studied: a programming language, an earlier course, or familiar maths. Put the two side by side and name the difference, because an unmarked gap misleads.
 
-Walk through signs, logarithms, and inverses as mathematics, not as an analogy. Check their domains and dependencies explicitly.
+| Familiar | New | Where it differs |
+|---|---|---|
+| Python `list` | NumPy array | One type per array; `+` adds element by element instead of joining lists |
+| Classical set: in or out | Fuzzy set | Membership is a degree between 0 and 1, so "partly in" is allowed |
+| Grading a test by counting wrong answers | Cross-entropy loss | Confident wrong answers cost far more than unsure ones |
+
+A format that works well: **"Habit you already have → what happens here → the right way here."**
+
+Explain signs, logarithms, and inverses as mathematics, with their domains, rather than by analogy.

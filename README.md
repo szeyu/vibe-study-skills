@@ -12,7 +12,9 @@ The `obsidian-notes-creator` skill transforms source material (lecture slides, P
 - Use **analogies** where helpful, explaining their limits
 - Choose suitable **ASCII, Mermaid, or SVG visuals**, with white SVG backgrounds
 - Use **Obsidian callouts** purposefully, keeping solutions visible
+- Use **newer Obsidian features** where they help: Bases trackers, highlight colours, and CLI checks
 - Create or improve **single notes and topic sets**, preserving existing folders
+- **Check a folder** for broken links, missing headings, bad properties, and diagrams that fail to render
 
 ---
 
@@ -50,6 +52,7 @@ Just describe what you need:
 - *"Turn these rough notes on MoCo into an Obsidian note with analogies"*
 - *"Organise my ML notes into a multi-file structure"*
 - *"Generate a note for self-supervised learning with diagrams and examples"*
+- *"Audit my statistics folder and list what needs fixing"*
 
 ---
 
@@ -59,13 +62,23 @@ Just describe what you need:
 skills/obsidian-notes-creator/
 ├── SKILL.md
 ├── scripts/
-│   └── check_notes.py      ← run on a folder: links, frontmatter, folded answers, Mermaid render
+│   └── check_notes.py      ← run on a folder: links, headings, properties, folded answers, Mermaid
 └── references/
-    ├── components/         ← Obsidian syntax (callouts, diagrams, frontmatter, wikilinks)
-    ├── writing/            ← How to write content that teaches (analogies, examples, comparisons)
-    ├── structure/          ← When to split into multiple files, templates (incl. scenario and case notes)
+    ├── components/         ← Obsidian syntax (callouts and highlights, diagrams, frontmatter, wikilinks)
+    ├── writing/            ← How to write content that teaches (style, examples, code, maths, analogies, comparisons)
+    ├── structure/          ← When to split into multiple files, templates (incl. scenario, case, and index notes)
     ├── quality-checklist.md
     └── verification.md
+```
+
+---
+
+## Checking Notes Yourself
+
+The checker needs only Python 3. Install [mermaid-cli](https://github.com/mermaid-js/mermaid-cli) as well if you want diagrams rendered.
+
+```bash
+python3 skills/obsidian-notes-creator/scripts/check_notes.py path/to/notes
 ```
 
 ---

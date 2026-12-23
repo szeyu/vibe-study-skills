@@ -1,59 +1,73 @@
 ---
 name: obsidian-notes-creator
-description: Create, improve, and audit Obsidian study notes from lectures, PDFs, textbooks, and existing notes. Use for single notes or whole subject folders, worked examples, rendered mathematics, ASCII and Mermaid diagrams, and SVG figures. Preserve existing organisation when improving a vault. Triggers - create study notes, improve notes, obsidian notes, organise notes, learning notes, note from lecture, note from PDF.
+description: Create, improve, and audit Obsidian study notes. Use when turning lectures, PDFs, textbooks, or rough notes into Obsidian notes, when improving or organising an existing note, subject folder, or vault, and when checking notes for errors or broken links.
 ---
 
 # Obsidian Notes Creator
 
-Make notes accurate, easy for the intended reader to understand, and useful for solving unfamiliar problems. Match depth to the learner and the requested scope; decoration and length are not evidence of quality. Correct but hard-to-read notes are not finished.
+Make notes accurate, easy for the intended reader to understand, and useful for solving unfamiliar problems. Match depth to the learner and the requested scope. Correct but hard-to-read notes are not finished.
+
+These defaults hold everywhere unless the user says otherwise:
+
+- Answers and solutions are directly visible, never folded.
+- SVG figures have a white background.
+- Every section, visual, analogy, table, and exercise is optional. Add one only when it teaches something the note does not already teach.
 
 ## 1. Inspect and choose the mode
 
-- **Create:** identify the source, audience, prerequisites, and learning objectives before choosing a structure.
-- **Improve:** read existing notes, neighbouring notes, assets, and relevant vault instructions. Repair and deepen those files in place. Preserve filenames, folders, links, original dates, and useful author wording. Do not create a parallel study guide, rename files, or impose a new folder tree unless requested or necessary to the task.
-- **Audit:** report specific gaps with file references; do not silently rewrite an audit-only request.
+- **Create:** identify the source, prerequisites, and learning objectives before choosing a structure.
+- **Improve:** read the existing notes, neighbouring notes, assets, and vault instructions. Repair and deepen those files in place. Preserve filenames, folders, links, original dates, and useful author wording; rename or restructure only when the user asks or the task needs it.
+- **Audit:** report specific gaps with file references and leave the notes unchanged.
 
-**Know the reader.** Before writing, state in one or two sentences who the reader is and what they already know (for example, "comfortable with Python and high-school algebra, new to this notation"). Build explanations on that knowledge. Ask the user when it is unclear and it would change the writing.
+**Know the reader.** State in one or two sentences who the reader is and what they already know (for example, "comfortable with Python and high-school algebra, new to this notation"). Ask the user when it is unclear and would change the writing.
 
-For a folder-wide task, inventory every Markdown file first. Track each as unreviewed, reviewed unchanged, improved, or unresolved, with a short reason. A small selection of polished notes is a targeted pass, not a completed folder review. Keep this working record outside the notes unless requested.
+For a folder-wide task, list every Markdown file first. Track each as unreviewed, reviewed unchanged, improved, or unresolved, with a short reason. Keep this record outside the notes.
 
-Defaults: answers and solutions are directly visible; SVG figures have a white background. Explicit user preferences override these defaults.
+Done when the mode, the reader, and the list of files in scope are settled.
 
-## 2. Understand before expanding
+## 2. Understand and plan
 
-Identify missing reasoning, prerequisites, assumptions, definitions, and misleading claims. Distinguish source statements from derived examples and uncertain material. Keep source citations near the claims they support; never invent page numbers, measurements, or experimental results.
+Identify missing reasoning, prerequisites, assumptions, definitions, and misleading claims. Distinguish source statements from derived examples and uncertain material. Keep citations beside the claims they support; page numbers, measurements, and results come only from the source or a real run.
 
-Prioritise correctness, complete worked reasoning, and useful connections. Add a visual, analogy, table, or exercise only when it teaches something the existing explanation does not.
+Then read the guide for the shape you are writing:
 
-- [Single note](references/structure/single-note.md): adaptable content modules.
-- [Multi-file notes](references/structure/multi-file.md): ownership, granularity, and preservation.
-- [Index notes](references/structure/index-note.md): update existing navigation when needed.
-- [Scenario and case notes](references/structure/scenario-note.md): fixed shapes for system-design scenarios and real-event case studies.
+- [Single note](references/structure/single-note.md): the standard note shape and template.
+- [Scenario and case notes](references/structure/scenario-note.md): system-design scenarios and real-event case studies.
+- [Multi-file notes](references/structure/multi-file.md): any task that covers or creates more than one note.
+- [Index notes](references/structure/index-note.md): a folder's entry point, reading path, or Bases tracker.
 
-## 3. Explain and demonstrate
+Done when each planned note has one learning objective and every gap you found has a place to be fixed.
 
-For unfamiliar material, connect motivation and intuition to the formal statement. Reference notes may lead with a definition; worked problems may lead with the question. No mandatory analogy or diagram quota.
+## 3. Write
 
-Write plainly: one idea per sentence, terms defined on first use, an example right after each claim, concrete cases before the general rule, and fine-print caveats moved to a later section rather than interrupting the main explanation.
+Read [teaching style](references/writing/teaching-style.md) before writing any note. It covers plain sentences, concrete cases first, notation, mistakes, and page layout.
 
-- [Teaching style](references/writing/teaching-style.md): reader-first writing, notation decoding, bridges from familiar ideas, common mistakes, consistent note shape, layering, practice types, clean page layout, and a final beginner read-through.
+Read these when the note contains the thing they cover:
 
-- [Intuition and mathematics](references/writing/intuition-first.md): symbols, assumptions, derivations, and limits.
-- [Analogies](references/writing/analogies.md): explicit mapping and where it breaks.
-- [Examples](references/writing/examples.md): complete solutions, independent checks, and diagnostic questions.
-- [Comparisons](references/writing/comparisons.md): method choice, guarantees, and fair evidence.
+- [Examples and practice](references/writing/examples.md): worked examples, numbers from any source, or self-check questions.
+- [Code](references/writing/code.md): deciding whether a note needs code, and any runnable block.
+- [Mathematics](references/writing/intuition-first.md): formulas, derivations, or guarantees.
+- [Analogies and bridges](references/writing/analogies.md): linking a new idea to a familiar one.
+- [Comparisons](references/writing/comparisons.md): choosing between methods, or reporting evidence for one.
+- [Diagrams and SVG](references/components/diagrams.md): any ASCII, Mermaid, or SVG visual.
+- [Callouts and highlights](references/components/callouts.md): any callout, question, or coloured highlight.
+- [Frontmatter](references/components/frontmatter.md): adding or editing properties.
+- [Wikilinks and embeds](references/components/wikilinks.md): adding, renaming, or repairing links and images.
 
-## 4. Use the appropriate representation
+Done when every gap from step 2 is fixed or recorded as unresolved.
 
-Choose prose, a table, ASCII, Mermaid, or SVG according to what the reader needs to see. Keep equations in rendered LaTeX. Make visuals consistent with the surrounding worked example.
+## 4. Verify
 
-- [Diagrams and SVG](references/components/diagrams.md)
-- [Callouts and visible answers](references/components/callouts.md)
-- [Frontmatter](references/components/frontmatter.md)
-- [Wikilinks and embeds](references/components/wikilinks.md)
+Run the bundled checker, using the full path to this skill's folder:
 
-## 5. Verify and report honestly
+```bash
+python3 <skill-dir>/scripts/check_notes.py <folder>
+```
 
-Run `scripts/check_notes.py <folder>` first: it checks frontmatter, links and embeds, folded answers, long paragraphs, and renders Mermaid when `mmdc` is installed. Then use the [verification workflow](references/verification.md) and [quality checklist](references/quality-checklist.md). Verify calculations separately from rendering. Tag every number by its source and paste real code output. Inspect generated figures at their intended embed size. Check changed links and assets.
+Fix every error. Fix each warning or give a reason to leave it. A clean run covers links, frontmatter, callouts, and Mermaid only, so continue with the [verification workflow](references/verification.md) for calculations, code, and figures, then the [quality checklist](references/quality-checklist.md).
 
-Report coverage, substantive improvements, checks actually run, and unresolved issues. Distinguish reviewed, executed, and rendered. Never claim exhaustive validation from samples, syntax checks, or file counts alone.
+Done when the checker reports no unexplained errors and every checklist item that applies has been checked.
+
+## 5. Report
+
+State the coverage, the substantive improvements, the checks you ran, and what remains unresolved. Keep reviewed, executed, and rendered as separate claims, and call a partial pass a partial pass.

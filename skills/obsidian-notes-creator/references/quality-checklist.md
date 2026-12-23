@@ -1,56 +1,35 @@
 # Quality Checklist
 
-Apply relevant checks to the requested scope. A checklist is a review aid, not a reason to add every possible section.
+Check each item that applies to the notes in scope. Each has a yes or no answer; the linked guide says how to fix a no.
 
 ## Content
 
-- [ ] The explanation answers the learner's likely question and fits the note's purpose.
-- [ ] Definitions, assumptions, notation, units, and applicability are explicit where needed.
-- [ ] Important reasoning steps are explained; exact and approximate results are distinguished.
-- [ ] Worked examples contain sufficient givens, steps, results, interpretation, and an independent check.
-- [ ] Relevant failure cases and diagnostic questions test understanding beyond recall.
-- [ ] Analogies have accurate mappings and explicit limitations, if used.
-- [ ] Empirical claims have sources and context; illustrative assumptions are labelled.
-- [ ] Every non-definitional number is tagged (reported), (own calculation), or (assumed); code outputs are pasted from a real run.
+- [ ] Every claim agrees with the source, and citations sit beside the claims they support.
+- [ ] Assumptions, units, and conditions that change the answer sit beside the result.
+- [ ] Each worked example has givens, steps with reasons, a result, and an independent check. ([examples](writing/examples.md))
+- [ ] Every non-definitional number is tagged (reported), (own calculation), or (assumed).
+- [ ] Each analogy or bridge names where it breaks. ([analogies](writing/analogies.md))
 
-## Reader experience
+## Reader
 
-- [ ] The intended reader and their prior knowledge were decided, and explanations build on that knowledge.
 - [ ] The first lines say what the topic is and why it matters.
-- [ ] Sentences are short, one idea each; every term is defined on first use; notation is read aloud in words.
-- [ ] Concrete cases come before the general rule; tools are built by hand before the shortcut where it helps understanding.
-- [ ] Each claim is followed closely by an example; no paragraph is purely abstract.
-- [ ] Likely misconceptions and common mistakes are shown with fixes.
-- [ ] Fine print sits in a later section instead of interrupting the main explanation.
-- [ ] Notes of the same kind share the same shape; a folder has a guided reading path.
-- [ ] Practice questions test reasoning (predict, spot the bug, change one thing), ordered easy to hard.
-- [ ] No cramped bullets (label + explanation + code + link on one line); repeated sections share one layout; links come last.
-- [ ] Every self-check uses the same question callout with a nested, unfolded Answer callout.
-- [ ] A final read-through as the beginner found nothing they would have to scroll back for.
+- [ ] Every term and symbol is defined at or before first use, or listed in **Before you read**.
+- [ ] A concrete case comes before each general rule.
+- [ ] Caveats that don't change the normal answer sit in **Going deeper**.
+- [ ] No cramped bullets; repeated sections share one layout; links come last. ([teaching style](writing/teaching-style.md))
+- [ ] Practice questions test reasoning, run easy to hard, and use the self-check format. ([callouts](components/callouts.md))
+- [ ] Notes of the same kind share the same shape, and a folder has a reading path. ([single note](structure/single-note.md))
 
-## Visuals and Obsidian
+## Visuals and code
 
-- [ ] Visuals have a specific teaching purpose and agree with the text and calculations.
-- [ ] Each diagram was replayed against the text: no impossible order, no number that disagrees with the worked answer.
-- [ ] Mermaid avoids reserved words as names (`end`, `opt`, `off`…), `$` in labels, and `;` in sequence notes.
-- [ ] SVG embeds use the same width as the rest of the vault.
-- [ ] SVGs use white backgrounds by default, dark readable labels, accessible descriptions, and existing asset locations.
-- [ ] Changed figures have been rendered and inspected at their intended display size, or that limitation is reported.
-- [ ] Mathematics renders; symbols and domains were checked separately from syntax.
-- [ ] Changed links, heading/block targets, and embeds resolve without ambiguity.
-- [ ] Answers and solutions are visible unless hidden practice was explicitly requested.
-- [ ] Notes that assume outside terms open with a folded **Before you read** table linking each term to where it is taught.
-- [ ] The **In a nutshell** box has a bold one-line takeaway, a small table of real results, and one closing sentence.
-- [ ] Each data-heavy note has a **Work it by hand** table and a common-mistake callout, using numbers already in the note.
-- [ ] Code appears only where running it teaches something; where it does, it follows the Constants / Functions / Run layout with lines under about 80 characters.
-- [ ] Code notes have a copyable run command, downloads with timeouts, visible gaps, and no keys or local files in the code.
-- [ ] Existing layout, metadata, dates, and naming conventions are preserved appropriately.
+- [ ] Each diagram was replayed against the text: possible order, matching numbers. ([diagrams](components/diagrams.md))
+- [ ] Each changed SVG was viewed at its embed size, has a white background, and matches the vault's image width.
+- [ ] Each code block was run, and its pasted output is real and dated. ([code](writing/code.md))
+- [ ] Code notes have a copyable run command, a timeout, a fixed end date, and no keys or local paths.
 
-## Completion
+## Vault
 
-- [ ] Every in-scope note has a recorded review state; targeted work is labelled as targeted.
-- [ ] Unchanged notes have a reason; cosmetic edits are not counted as substantive improvements.
-- [ ] Calculation checks, runtime tests, syntax checks, and visual inspections are reported distinctly.
-- [ ] Unresolved source gaps, unavailable tools, and remaining content issues are disclosed.
-
-Run `scripts/check_notes.py` and follow [verification.md](verification.md) for the checking workflow. No mandatory diagram count, analogy count, or line count substitutes for these checks.
+- [ ] `check_notes.py` reports no unexplained errors or warnings.
+- [ ] Filenames, dates, properties, and layout conventions are preserved.
+- [ ] The diff shows no accidental deletions or unrequested reorganisation.
+- [ ] Every in-scope note has a review state, and unchanged notes have a reason.

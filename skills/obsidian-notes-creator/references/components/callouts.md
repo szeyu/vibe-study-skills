@@ -1,6 +1,6 @@
-# Callouts and Visible Solutions
+# Callouts and Highlights
 
-Use callouts to distinguish a warning, question, example, or optional aside. Core explanations and long derivations usually belong in normal Markdown.
+Use callouts to set apart a warning, question, example, or optional aside. Core explanations and long derivations belong in normal Markdown.
 
 ```markdown
 > [!warning] Check the assumptions
@@ -8,21 +8,43 @@ Use callouts to distinguish a warning, question, example, or optional aside. Cor
 
 > [!example] Worked calculation
 > Give the data, reasoning, result, and check.
+```
 
+| Type | Use for |
+|---|---|
+| `[!abstract]` | the In a nutshell box |
+| `[!note]` | context |
+| `[!tip]` | a useful shortcut |
+| `[!caution]` | a common mistake |
+| `[!quote]` | an attributed quotation |
+
+Choose by meaning; themes style the colours differently. Keep the `> ` prefix on every line of a callout, including blank lines and code fences. Nest at most one level.
+
+## Self-check questions
+
+Put each question in a `[!question]` callout with its answer in a nested `[!success] Answer` callout, both without folding markers:
+
+```markdown
 > [!question] Q1 · What changes at the boundary?
 >
 > > [!success] Answer
 > > Explain directly here.
 ```
 
-**Self-check format.** Put each question in a `[!question]` callout and its answer in a nested `[!success] Answer` callout, both without folding markers. The reader sees a question box with a green answer box inside it. Number questions `Q1 ·`, `Q2 ·` when a section has more than one. Keep this format identical across every note; do not mix it with plain `**Q1.**` / `**Answer:**` paragraphs.
+Number questions `Q1 ·`, `Q2 ·` when a section has more than one. Use this one format in every note.
 
-Use `[!note]` for context, `[!tip]` for a useful shortcut, `[!summary]` for a compact recap, and `[!quote]` for an attributed quotation. Choose by meaning rather than colour; themes may style them differently.
+## Folding
 
-For likely misconceptions, a short warning in the form "You might think X — actually Y" is easier to remember than a general caution. Collect the rest in a **Common mistakes** table (mistake, what happens, fix) rather than scattering warnings through the explanation.
+`[!question]-` starts collapsed and `[!question]+` starts open but can be folded. Leave both markers off answers and solutions, so the reader sees them directly. Fold them only when the user asks for hidden-answer practice; the checker will then report them, which is expected.
 
-A callout without a folding marker stays visible. `[!question]-` is collapsed and `[!question]+` starts expanded but is still foldable. **Do not use either folding marker for answers or solutions by default.** Use the nested non-folding answer callout above so the answer is directly readable. Hidden-answer practice is an explicit opt-in.
+The one box folded by default is **Before you read** (`[!info]-`). It is a term lookup, and folding keeps the note's opening short.
 
-The one folded box by default is **Before you read** (`[!info]-`): it is a term lookup, not a solution, so folding keeps the note's opening short.
+## Highlights
 
-Keep blockquote prefixes on all lines belonging to a callout, including blank lines and any embedded code fences. Avoid deeply nested callouts and wrapping entire notes in them.
+`==text==` highlights in the theme's default colour. Obsidian 1.14+ adds six colours through an emoji straight after the opening marks:
+
+```markdown
+==🔴Common trap==  ==🟢Safe to rely on==  ==🔵Definition==
+```
+
+The colours are 🔴 🟠 🟡 🟢 🔵 🟣. Use them only if the vault already does or the user asks. Give each colour one meaning across the vault, keep to two or three, and make sure the text still makes sense without the colour: older versions and other apps show the emoji as plain text.
