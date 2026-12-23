@@ -45,6 +45,27 @@ flowchart TD
     C --> E["Check the result"]
 ```
 
+### Keep it tidy
+
+A diagram should read in one glance. Sort the content first: what has an order or a connection goes in the diagram, and the rest goes in a table beside it.
+
+| Aim for | Instead of | Because |
+|---|---|---|
+| About 8 nodes, 12 at most | one diagram of the whole topic | past that, the reader hunts for the path; split it into an overview and a detail |
+| An arrow only for a real step, message, or dependency | chaining a list, such as `A --> B --> C` for three unrelated items | the arrow claims an order that does not exist |
+| A list of types, features, or examples in a table | one node per item | nothing connects them, so there is nothing to draw |
+| One level of `subgraph`, only when the boundary matters | boxes inside boxes | nested frames shrink the text and stretch the arrows |
+| A short name in each node, about 5 words | definitions, conditions, and notes in the node | details fit better in the table or the sentence below |
+| Every node connected | a floating note | put the note in the text |
+| One main direction, with at most one line back | a long arrow looping round the diagram | repeat the end node, or say it in words |
+
+The test for an arrow: say it aloud as "then", "causes", or "needs". If none fits, it is a list.
+
+```text
+A list, so use a table:     Mammals --> Birds --> Reptiles
+A real order, so draw it:   Evaporation --> Condensation --> Rain
+```
+
 ### Mermaid mistakes that break or distort a diagram
 
 Each of these either stops the diagram rendering or changes what it shows. Avoid them while writing; the renderer only catches some of them.

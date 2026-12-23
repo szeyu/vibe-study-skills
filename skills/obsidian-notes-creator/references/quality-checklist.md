@@ -22,6 +22,7 @@ Check each item that applies to the notes in scope. Each has a yes or no answer;
 
 ## Visuals and code
 
+- [ ] Each diagram has about 8 nodes, arrows only for real order or connection, and no nested boxes. ([tidy rules](components/diagrams.md#keep-it-tidy))
 - [ ] Each diagram was replayed against the text: possible order, matching numbers. ([diagrams](components/diagrams.md))
 - [ ] Each changed SVG was viewed at its embed size, has a white background, and matches the vault's image width.
 - [ ] Each code block was run, and its pasted output is real and dated. ([code](writing/code.md))
